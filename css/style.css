@@ -1,0 +1,309 @@
+/* =========================================================
+   CartoDrone — feuille de style (À ÉCRIRE)
+   Une seule feuille pour toutes les pages.
+
+   Règle du brief : aucun framework ni bibliothèque CSS
+   (pas de Bootstrap, Tailwind, Bulma…).
+
+   Conseils :
+   - partez de VOTRE maquette : couleurs, polices, espacements ;
+   - déclarez votre charte graphique en variables dans :root
+     (--couleur-principale, --police-titres…) et réutilisez-les ;
+   - écrivez d'abord pour le téléphone (mobile first), puis ajoutez
+     vos points de rupture dans la section RESPONSIVE
+     avec @media (min-width: …) ;
+   - respectez « réduire les animations » (prefers-reduced-motion) ;
+   - les classes ajoutées par le JavaScript (.ouvert, .actif…)
+     sont listées ici, en commentaire, pour s'y retrouver.
+   ========================================================= */
+
+/* ===== VARIABLES : charte graphique ===== */
+:root {
+  --vert-principal: #4f7a14;
+  --body: #fbfaf6;
+  --blanc: #fff;
+  --orange: #ff7a00;
+  --texte: #333;
+}
+
+/* ===== BASE ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--body);
+  font-family: sans-serif;
+}
+
+/* ===== EN-TÊTE ET MENU ===== */
+
+.header {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  align-items: center;
+  padding-top: 31px;
+  margin: auto;
+  width: 86%;
+}
+
+.logo {
+  justify-self: start;
+}
+
+.logo a {
+  font-size: 24px;
+  text-decoration: none;
+  font-weight: bold;
+  color: var(--blanc);
+}
+
+.e-logo {
+  color: var(--vert-principal);
+}
+
+.nav ul {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 5px;
+  gap: 18px;
+  padding: 13px;
+}
+
+.nav ul li {
+  list-style: none;
+}
+
+.nav ul li a {
+  text-decoration: none;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--blanc);
+  padding: 18px 18px;
+  transition: color 0.3s ease;
+  overflow: hidden;
+  isolation: isolate;
+  position: relative;
+}
+
+.nav ul li a::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background-color: var(--vert-principal);
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 0.4s ease;
+
+  z-index: -1;
+}
+
+.nav ul li a:hover::before {
+  transform: scaleX(1);
+}
+
+.lien {
+  padding: 13px;
+}
+
+.nav ul li a:hover {
+  background: var(--vert);
+}
+
+.logo-contact {
+  justify-self: end;
+}
+
+.logo-contact a:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 5px 15px var(--vert-principal);
+}
+
+.logo-contact a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 13px;
+  transition: all 0.3 ease;
+}
+
+.logo-contact a img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.logo-contact a {
+  background-color: var(--vert-principal);
+  border-radius: 5px;
+  color: var(--blanc);
+  text-decoration: none;
+  font-size: 12px;
+}
+
+.banniere {
+  position: relative;
+  width: 100%;
+  height: 723px;
+  background-image: url(../images/banniere-accueil.png);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.texte-accueil {
+  max-width: 600px;
+  margin: 0 auto;
+  white-space: nowrap;
+  text-align: justify;
+  color: var(--blanc);
+}
+
+.le-sol {
+  color: var(--vert-principal);
+}
+
+.le-sol {
+  display: inline-block;
+  color: var(--vert-principal);
+
+  animation: mouvementSol 3s ease-in-out infinite;
+}
+
+@keyframes mouvementSol {
+  0% {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+
+  50% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(-60px);
+    opacity: 0;
+  }
+}
+
+.precision {
+  color: #78290f;
+}
+
+.texte-accueil {
+  padding-top: 100px;
+  font-size: 64px;
+}
+
+.action-explorer {
+  background: var(--vert-principal);
+  width: 275px;
+  height: 40px;
+}
+
+.action-explorer a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 13px;
+}
+
+.action-explorer a img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.action-explorer a {
+  background-color: var(--vert-principal);
+  border-radius: 5px;
+  color: var(--blanc);
+  text-decoration: none;
+  transition: all 0.3 ease;
+}
+
+.action-explorer a:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 5px 15px var(--vert-principal);
+}
+
+.action-outil {
+  background: var(--blanc);
+  width: 275px;
+  height: 40px;
+}
+
+.action-outil a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 13px;
+}
+
+.action-outil a img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+.action-outil a {
+  background-color: var(--blanc);
+  border-radius: 5px;
+  color: var(--vert-principal);
+  text-decoration: none;
+  transition: all 0.3 ease;
+}
+
+.action-outil a:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 5px 15px var(--blanc);
+}
+
+.boutton-action-b {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 20px;
+  padding-top: 50px;
+}
+
+.description-accueil {
+  max-width: 600px;
+  margin: 0 auto;
+  white-space: nowrap;
+  text-align: justify;
+  color: var(--blanc);
+
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--blanc);
+  text-align: justify;
+
+  padding-top: 70px;
+}
+
+/* ===== CONTENU ===== */
+
+/* ===== FORMULAIRES ===== */
+
+/* ===== PIED DE PAGE ===== */
+
+/* ===== RESPONSIVE ===== */
