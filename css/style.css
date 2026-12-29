@@ -1,22 +1,3 @@
-/* =========================================================
-   CartoDrone — feuille de style (À ÉCRIRE)
-   Une seule feuille pour toutes les pages.
-
-   Règle du brief : aucun framework ni bibliothèque CSS
-   (pas de Bootstrap, Tailwind, Bulma…).
-
-   Conseils :
-   - partez de VOTRE maquette : couleurs, polices, espacements ;
-   - déclarez votre charte graphique en variables dans :root
-     (--couleur-principale, --police-titres…) et réutilisez-les ;
-   - écrivez d'abord pour le téléphone (mobile first), puis ajoutez
-     vos points de rupture dans la section RESPONSIVE
-     avec @media (min-width: …) ;
-   - respectez « réduire les animations » (prefers-reduced-motion) ;
-   - les classes ajoutées par le JavaScript (.ouvert, .actif…)
-     sont listées ici, en commentaire, pour s'y retrouver.
-   ========================================================= */
-
 /* ===== VARIABLES : charte graphique ===== */
 :root {
   --vert-principal: #4f7a14;
@@ -39,8 +20,9 @@ html {
 }
 
 body {
-  background-color: var(--body);
-  font-family: sans-serif;
+  background-color: var(--blanc);
+  font-family: Arial, sans-serif;
+  color: var(--texte);
 }
 
 /* ===== EN-TÊTE ET MENU ===== */
@@ -78,9 +60,6 @@ body {
   border-radius: 5px;
   gap: 18px;
   padding: 13px;
-}
-
-.nav ul li {
   list-style: none;
 }
 
@@ -89,11 +68,12 @@ body {
   font-size: 12px;
   white-space: nowrap;
   color: var(--blanc);
-  padding: 18px 18px;
+  padding: 13px 10px;
   transition: color 0.3s ease;
   overflow: hidden;
   isolation: isolate;
   position: relative;
+  display: block;
 }
 
 .nav ul li a::before {
@@ -112,16 +92,10 @@ body {
   z-index: -1;
 }
 
-.nav ul li a:hover::before {
+.nav ul li a:hover::before,
+.nav ul li a:focus-visible::before,
+.nav ul li a[aria-current="page"]::before {
   transform: scaleX(1);
-}
-
-.lien {
-  padding: 13px;
-}
-
-.nav ul li a:hover {
-  background: var(--vert);
 }
 
 .logo-contact {
@@ -130,7 +104,7 @@ body {
 
 .logo-contact a:hover {
   transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 5px 15px var(--vert-principal);
+  box-shadow: 0 5px 15px rgba(79, 122, 20, 0.4);
 }
 
 .logo-contact a {
@@ -139,7 +113,12 @@ body {
   justify-content: center;
   gap: 5px;
   padding: 13px;
-  transition: all 0.3 ease;
+  transition: all 0.3s ease;
+  background-color: var(--vert-principal);
+  border-radius: 5px;
+  color: var(--blanc);
+  text-decoration: none;
+  font-size: 12px;
 }
 
 .logo-contact a img {
@@ -148,18 +127,10 @@ body {
   object-fit: contain;
 }
 
-.logo-contact a {
-  background-color: var(--vert-principal);
-  border-radius: 5px;
-  color: var(--blanc);
-  text-decoration: none;
-  font-size: 12px;
-}
-
 .banniere {
   position: relative;
   width: 100%;
-  height: 723px;
+  min-height: 723px;
   background-image: url(../images/banniere-accueil.png);
   background-size: cover;
   background-position: center;
@@ -172,16 +143,13 @@ body {
   white-space: nowrap;
   text-align: justify;
   color: var(--blanc);
-}
-
-.le-sol {
-  color: var(--vert-principal);
+  padding-top: 100px;
+  font-size: 64px;
 }
 
 .le-sol {
   display: inline-block;
   color: var(--vert-principal);
-
   animation: mouvementSol 3s ease-in-out infinite;
 }
 
@@ -206,81 +174,60 @@ body {
   color: #78290f;
 }
 
-.texte-accueil {
-  padding-top: 100px;
-  font-size: 64px;
-}
-
-.action-explorer {
-  background: var(--vert-principal);
-  width: 275px;
-  height: 40px;
-}
-
-.action-explorer a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 13px;
-}
-
-.action-explorer a img {
-  width: 22px;
-  height: 22px;
-  object-fit: contain;
-}
-
-.action-explorer a {
-  background-color: var(--vert-principal);
-  border-radius: 5px;
-  color: var(--blanc);
-  text-decoration: none;
-  transition: all 0.3 ease;
-}
-
-.action-explorer a:hover {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 5px 15px var(--vert-principal);
-}
-
+.action-explorer,
 .action-outil {
-  background: var(--blanc);
   width: 275px;
-  height: 40px;
+  min-height: 45px;
 }
 
+.action-explorer a,
 .action-outil a {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 13px;
+  gap: 8px;
+
+  min-height: 45px;
+  padding: 10px;
+
+  border-radius: 5px;
+
+  text-decoration: none;
+  font-size: 13px;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
+.action-explorer a {
+  background-color: var(--vert-principal);
+  color: var(--blanc);
+}
+
+.action-outil a {
+  background-color: var(--blanc);
+  color: var(--vert-principal);
+}
+
+.action-explorer a img,
 .action-outil a img {
   width: 22px;
   height: 22px;
   object-fit: contain;
 }
 
-.action-outil a {
-  background-color: var(--blanc);
-  border-radius: 5px;
-  color: var(--vert-principal);
-  text-decoration: none;
-  transition: all 0.3 ease;
-}
-
+.action-explorer a:hover,
 .action-outil a:hover {
   transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 5px 15px var(--blanc);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
 .boutton-action-b {
   display: flex;
   flex-direction: row;
   justify-content: center;
+  align-items: center;
   gap: 20px;
   padding-top: 50px;
 }
@@ -288,9 +235,6 @@ body {
 .description-accueil {
   max-width: 600px;
   margin: 0 auto;
-  white-space: nowrap;
-  text-align: justify;
-  color: var(--blanc);
 
   font-size: 14px;
   line-height: 1.7;
@@ -303,10 +247,10 @@ body {
 /* ===== CONTENU ===== */
 
 .titre-modules {
-  margin-top: 66px;
-  margin-bottom: 66px;
+  margin: 66px 100px;
   font-size: 36px;
-  margin-left: 100px;
+  font-weight: 500;
+  line-height: 1.3;
 }
 
 .sol {
@@ -315,143 +259,417 @@ body {
 
 .gallerie-accueil {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin: auto;
   width: 86%;
-  align-items: center;
   gap: 20px;
 }
 
-.carto img {
+.gallerie-accueil > div {
+  width: 100%;
+  height: 377px;
+  overflow: hidden;
+}
+
+.gallerie-accueil img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 
   filter: brightness(20%);
 
-  transition: filter 0.5s ease;
+  transition:
+    filter 0.5s ease,
+    transform 0.5s ease;
 }
 
-.carto {
-  width: 640px;
-  height: 377px;
+.gallerie-accueil > div:hover img {
+  filter: brightness(100%);
+  transform: scale(1.03);
 }
 
-.fosse img {
+.decision-agricole {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-
-  filter: brightness(20%);
-
-  transition: filter 0.5s ease;
 }
 
-.fosse {
-  width: 640px;
-  height: 377px;
-}
+.etape {
+  position: relative;
 
-.labo img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
+  height: 469px;
 
-  filter: brightness(20%);
-
-  transition: filter 0.5s ease;
-}
-
-.labo {
-  width: 640px;
-  height: 377px;
-}
-
-.carto img:hover {
-  filter: brightness(100%);
-}
-
-.fosse img:hover {
-  filter: brightness(100%);
-}
-
-.labo img:hover {
-  filter: brightness(100%);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
 }
 
 .loca-carto {
-  background-image: url(../images/s1.png);
-  object-fit: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  width: 100%;
-  height: 469px;
+  background-image: url("../images/s1.png");
+}
+
+.obs-pro {
+  background-image: url("../images/s2.png");
+}
+
+.analys-echantillons {
+  background-image: url("../images/s3.png");
+}
+
+.orienter-culture {
+  background-image: url("../images/s4.png");
 }
 
 .num-etape {
-  background: var(--blanc);
-  color: #000;
-  padding: 0.4rem 0.4rem;
-  border-radius: 0.5rem;
-  font-weight: 700;
+  display: inline-block;
+
   margin-top: 3.875rem;
   margin-left: 100px;
-  display: inline-block;
+
+  padding: 0.4rem;
+
+  background-color: var(--blanc);
+  color: #000;
+
+  border-radius: 0.5rem;
+
+  font-weight: 700;
 }
 
 .article,
 .p {
-  color: var(--blanc);
   margin-left: 100px;
   margin-top: 10px;
-}
 
-.p {
-  font-weight: 200;
-  font-size: 14px;
-  line-height: 1.7;
+  color: var(--blanc);
 }
 
 .article {
-  font-weight: 200;
   font-size: 24px;
-  white-space: nowrap;
+  font-weight: 500;
 }
 
-.obs-pro {
-  background-image: url(../images/s2.png);
-  object-fit: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  width: 100%;
-  height: 469px;
+.p {
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.7;
 }
 
 .posi {
   position: absolute;
-  left: 1100px;
-  width: 20%;
+
+  top: 15%;
+  right: 7%;
+
+  width: 30%;
 }
 
-.analys-echantillons {
-  background-image: url(../images/s3.png);
-  object-fit: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  width: 100%;
-  height: 469px;
+.posi .num-etape,
+.posi .article,
+.posi .p {
+  margin-left: 0;
 }
 
-.orienter-culture {
-  background-image: url(../images/s4.png);
-  object-fit: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  width: 100%;
-  height: 469px;
+.paragraphe-decision-agricole {
+  margin: 66px 100px 132px;
+  line-height: 1.7;
 }
+
+.galerie-video {
+  width: 100%;
+  padding: 30px 0;
+  overflow: hidden;
+}
+
+.video-container {
+  display: flex;
+  gap: 20px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-behavior: smooth;
+
+  padding: 15px 8%;
+}
+
+.video-container video {
+  flex: 0 0 385px;
+
+  width: 385px;
+  height: 220px;
+
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.video-container::-webkit-scrollbar {
+  height: 8px;
+}
+
+.video-container::-webkit-scrollbar-track {
+  background: #ddd;
+  border-radius: 10px;
+}
+
+.video-container::-webkit-scrollbar-thumb {
+  background: var(--vert-principal);
+  border-radius: 10px;
+}
+
+.video-container::-webkit-scrollbar-thumb:hover {
+  background: #3d5e0f;
+  cursor: pointer;
+}
+
 /* ===== FORMULAIRES ===== */
 
 /* ===== PIED DE PAGE ===== */
 
 /* ===== RESPONSIVE ===== */
+
+@media screen and (max-width: 1023px) {
+  .header {
+    width: 94%;
+    grid-template-columns: 1fr auto;
+    gap: 15px;
+  }
+
+  .navBar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  .nav ul {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .nav ul li a {
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  .logo-contact {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .texte-accueil {
+    max-width: 90%;
+    font-size: 48px;
+  }
+
+  .titre-modules {
+    margin-left: 5%;
+    margin-right: 5%;
+    font-size: 30px;
+  }
+
+  .gallerie-accueil {
+    width: 90%;
+  }
+
+  .gallerie-accueil > div {
+    height: 280px;
+  }
+
+  .num-etape,
+  .article,
+  .p {
+    margin-left: 5%;
+  }
+
+  .posi {
+    right: 5%;
+    width: 35%;
+  }
+
+  .posi .num-etape,
+  .posi .article,
+  .posi .p {
+    margin-left: 0;
+  }
+
+  .paragraphe-decision-agricole {
+    margin-left: 5%;
+    margin-right: 5%;
+  }
+
+  .video-container {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .banniere {
+    min-height: 650px;
+    background-position: center;
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 15px;
+
+    width: 92%;
+    padding-top: 20px;
+  }
+
+  .logo a {
+    font-size: 21px;
+  }
+
+  .logo-contact a {
+    padding: 10px;
+    font-size: 11px;
+  }
+
+  .navBar {
+    width: 100%;
+  }
+
+  .nav ul {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    padding: 8px;
+  }
+
+  .nav ul li a {
+    padding: 8px;
+    font-size: 10px;
+  }
+
+  .texte-accueil {
+    width: 100%;
+    max-width: none;
+
+    padding: 85px 20px 0;
+
+    font-size: clamp(30px, 8vw, 42px);
+    line-height: 1.3;
+
+    white-space: normal;
+    text-align: left;
+  }
+
+  .boutton-action-b {
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+    padding: 35px 20px 0;
+  }
+
+  .action-explorer,
+  .action-outil {
+    width: min(100%, 300px);
+  }
+
+  .description-accueil {
+    width: 100%;
+    max-width: none;
+
+    padding: 35px 20px 20px;
+
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .description-accueil br {
+    display: none;
+  }
+
+  .titre-modules {
+    margin: 45px 20px;
+
+    font-size: 24px;
+  }
+
+  .gallerie-accueil {
+    grid-template-columns: 1fr;
+
+    width: 90%;
+    gap: 15px;
+  }
+
+  .gallerie-accueil > div {
+    height: 250px;
+  }
+
+  .etape {
+    height: 300px;
+    background-position: center;
+  }
+
+  .num-etape {
+    margin-top: 35px;
+    margin-left: 20px;
+  }
+
+  .article,
+  .p {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .article {
+    font-size: 19px;
+    white-space: normal;
+  }
+
+  .p {
+    font-size: 12px;
+  }
+
+  .posi {
+    top: 12%;
+    right: 5%;
+    width: 55%;
+  }
+
+  .posi .num-etape,
+  .posi .article,
+  .posi .p {
+    margin-left: 0;
+  }
+
+  .paragraphe-decision-agricole {
+    margin: 40px 20px 70px;
+
+    font-size: 13px;
+  }
+
+  .paragraphe-decision-agricole br {
+    display: none;
+  }
+
+  .video-container {
+    gap: 15px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .video-container video {
+    flex: 0 0 260px;
+
+    width: 260px;
+    height: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

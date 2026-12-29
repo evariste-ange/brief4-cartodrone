@@ -2,22 +2,26 @@
 <html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- TODO : adaptez cette description (150 caractères environ) à votre contenu -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <meta
       name="description"
-      content="CartoDrone : cartographie par drone d'une parcelle, fosse pédologique, analyses du sol et outil de recommandation de cultures."
+      content="CartoDrone : cartographie par drone, observation pédologique, analyses du sol et recommandations de cultures."
     />
+
     <title>Accueil — CartoDrone</title>
+
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/script.js" defer></script>
   </head>
+
   <body>
     <div class="banniere">
       <header class="header">
         <div class="logo">
-          <a href="index.html">CartoDron<span class="e-logo">e.</span></a>
+          <a href="index.html"> CartoDron<span class="e-logo">e.</span> </a>
         </div>
+
         <div class="navBar">
           <nav aria-label="Menu principal" class="nav">
             <ul>
@@ -30,123 +34,199 @@
             </ul>
           </nav>
         </div>
+
         <div class="logo-contact">
           <a href="pages/contact.html">
-            <img src="./images/icon-contact-b4.png" alt="icon contact" />
-            Contactez-nous</a
-          >
+            <img src="./images/icon-contact-b4.png" alt="" />
+            Contactez-nous
+          </a>
         </div>
       </header>
 
-      <h1 class="texte-accueil">
-        Lire le paysage <br />
-        Comprendre <span class="le-sol">le sol</span> <br />
-        Agir avec <span class="precision">précision.</span>
-      </h1>
+      <section class="hero">
+        <h1 class="texte-accueil">
+          Lire le paysage <br />
+          Comprendre <span class="le-sol">le sol</span> <br />
+          Agir avec <span class="precision">précision.</span>
+        </h1>
 
-      <div class="boutton-action-b">
-        <div class="action-explorer">
-          <a href="#"
-            ><img
-              src="./images/icon-decouvrir-b4.png"
-              alt="icon explorer nos modules"
-            />
-            Explorer les modules</a
-          >
-        </div>
-        <div class="action-outil">
-          <a href="./pages/recommandation.html"
-            ><img
-              src="./images/icon-outil-b4.png"
-              alt="icon outil de recommandation"
-            />
-            Outil de recommandation</a
-          >
-        </div>
-      </div>
+        <div class="boutton-action-b">
+          <div class="action-explorer">
+            <a href="#modules">
+              <img src="./images/icon-decouvrir-b4.png" alt="" />
+              Explorer les modules
+            </a>
+          </div>
 
-      <p class="description-accueil">
-        CartoDrone rassemble les données géographiques et <br />
-        pédologiques d'une parcelle pour mieux comprendre son <br />
-        potentiel agricole et guider les décisions.
-      </p>
+          <div class="action-outil">
+            <a href="./pages/recommandation.html">
+              <img src="./images/icon-outil-b4.png" alt="" />
+              Outil de recommandation
+            </a>
+          </div>
+        </div>
+
+        <p class="description-accueil">
+          CartoDrone rassemble les données géographiques et
+          <br class="desktop-break" />
+          pédologiques d'une parcelle pour mieux comprendre son
+          <br class="desktop-break" />
+          potentiel agricole et guider les décisions.
+        </p>
+      </section>
     </div>
 
     <main>
-      <p class="titre-modules">
-        Quatres modules, une vision du <span class="sol">sol</span>
-      </p>
+      <section class="section-modules" id="modules">
+        <h2 class="titre-modules">
+          Quatre modules, une vision du
+          <span class="sol">sol</span>
+        </h2>
 
-      <div class="gallerie-accueil">
-        <div class="carto">
-          <img src="./images/cartographie.png" />
+        <div class="gallerie-accueil">
+          <div class="carto">
+            <img
+              src="./images/cartographie.png"
+              alt="Cartographie aérienne d'une parcelle agricole"
+            />
+          </div>
+
+          <div class="fosse">
+            <img
+              src="./images/fosse.jpg"
+              alt="Observation d'une fosse pédologique"
+            />
+          </div>
+
+          <div class="labo">
+            <img
+              src="./images/analyse.jpg"
+              alt="Analyse d'échantillons de sol en laboratoire"
+            />
+          </div>
+
+          <div class="recomm">
+            <!-- Ajoute ici l'image de ton module de recommandation -->
+          </div>
         </div>
-        <div class="fosse">
-          <img src="./images/fosse.jpg" />
-        </div>
-        <div class="labo">
-          <img src="./images/analyse.jpg" />
-        </div>
-        <div class="recomm"></div>
-      </div>
+      </section>
 
       <section class="decision-agricole">
-        <p class="titre-modules">
+        <h2 class="titre-modules">
           Du relevé <span class="sol">terrain</span>, à la décision agricole
-        </p>
+        </h2>
 
-        <div class="loca-carto">
+        <div class="loca-carto etape">
           <span class="num-etape">01</span>
-          <article class="article">
+
+          <h3 class="article">
             Localiser et <span class="sol">cartographier</span>
-          </article>
+          </h3>
+
           <p class="p">
-            Collecter les images GPS<br />
+            Collecter les images GPS
+            <br />
             et les images aériennes.
           </p>
         </div>
-        <div class="obs-pro">
+
+        <div class="obs-pro etape">
           <div class="posi">
             <span class="num-etape">02</span>
-            <article class="article">
-              <span class="sol">Observer</span> le profil
-            </article>
+
+            <h3 class="article"><span class="sol">Observer</span> le profil</h3>
+
             <p class="p">
-              Décrire les horizons<br />
-              et les propiiétes morphologiques du sol.
+              Décrire les horizons
+              <br />
+              et les propriétés morphologiques du sol.
             </p>
           </div>
         </div>
-        <div class="analys-echantillons">
+
+        <div class="analys-echantillons etape">
           <span class="num-etape">03</span>
-          <article class="article">
+
+          <h3 class="article">
             <span class="sol">Analyser</span> les échantillons
-          </article>
+          </h3>
+
           <p class="p">
-            Interpréter les paramètres<br />
-            physico-chimique mesurés.
+            Interpréter les paramètres
+            <br />
+            physico-chimiques mesurés.
           </p>
         </div>
-        <div class="orienter-culture">
+
+        <div class="orienter-culture etape">
           <div class="posi">
             <span class="num-etape">04</span>
-            <article class="article">
+
+            <h3 class="article">
               <span class="sol">Orienter</span> les cultures
-            </article>
+            </h3>
+
             <p class="p">
-              Comparer les conditions du sol<br />
-              aux references agronomiques disponible.
+              Comparer les conditions du sol
+              <br />
+              aux références agronomiques disponibles.
             </p>
           </div>
         </div>
       </section>
+
+      <p class="paragraphe-decision-agricole">
+        Une démarche progressive permet de relier les observations du
+        <br class="desktop-break" />
+        terrain aux analyses, puis aux besoins des cultures.
+      </p>
+
+      <section class="section-videos">
+        <h2 class="titre-modules">
+          Les gestes expliqués en
+          <span class="sol">capsules vidéos</span>
+        </h2>
+
+        <div class="galerie-video">
+          <div class="video-container">
+            <video controls preload="metadata" playsinline>
+              <source src="videos/video-drone-b3.mp4" type="video/mp4" />
+              Votre navigateur ne prend pas en charge la lecture vidéo.
+            </video>
+
+            <video controls preload="metadata" playsinline>
+              <source src="videos/video-fosse-b3.mp4" type="video/mp4" />
+              Votre navigateur ne prend pas en charge la lecture vidéo.
+            </video>
+
+            <video controls preload="metadata" playsinline>
+              <source src="videos/video-fosse2-b3.mp4" type="video/mp4" />
+              Votre navigateur ne prend pas en charge la lecture vidéo.
+            </video>
+
+            <video controls preload="metadata" playsinline>
+              <source src="videos/video-analyse-b3.mp4" type="video/mp4" />
+              Votre navigateur ne prend pas en charge la lecture vidéo.
+            </video>
+
+            <video controls preload="metadata" playsinline>
+              <source src="videos/video-analyse2-b3.mp4" type="video/mp4" />
+              Votre navigateur ne prend pas en charge la lecture vidéo.
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-lexique">
+        <h2 class="titre-modules">
+          Lexique du <span class="sol">sol</span> et du
+          <span class="sol">drone</span>
+        </h2>
+      </section>
     </main>
 
-    <footer>
-      <p>
-        CartoDrone · Brief 3 · Décembre 2026 ·
-        <!-- TODO : votre prénom et votre nom -->
-      </p>
+    <footer class="footer">
+      <p>CartoDrone · Brief 3 · Décembre 2026</p>
     </footer>
   </body>
 </html>
