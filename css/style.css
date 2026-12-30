@@ -485,6 +485,11 @@ input[type="range"] {
   margin: 8rem;
 }
 
+.section-drone img {
+  width: 100px;
+  height: 100px;
+}
+
 /* ===== FORMULAIRES ===== */
 
 /* ===== PIED DE PAGE ===== */
