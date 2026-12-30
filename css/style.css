@@ -289,6 +289,18 @@ body {
   transform: scale(1.03);
 }
 
+.recomm {
+  background: var(--vert-principal);
+  color: var(--blanc);
+}
+
+.recomm h2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 377px;
+}
+
 .decision-agricole {
   width: 100%;
 }
@@ -422,9 +434,102 @@ body {
   cursor: pointer;
 }
 
+.section-lexique {
+  margin: 0 100px;
+}
+
+.lexique {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1.25rem;
+}
+
+dt {
+  font-weight: bold;
+  margin-top: 10px;
+  margin-bottom: 15px;
+}
+
+dd {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.bloc,
+#resultat:not(:empty) {
+  background: #ffffff50;
+  padding: 1rem 1.25rem;
+  border-radius: 0.8rem;
+  margin-block: 0.5rem;
+  border-top: 0.35rem solid #78290f;
+}
+
+input {
+  font: inherit;
+  padding: 0.7rem;
+  border: 1px solid #66756c;
+  border-radius: 0.4rem;
+  max-width: 100%;
+  margin-bottom: 66px;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+.section-drone {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 8rem;
+}
+
 /* ===== FORMULAIRES ===== */
 
 /* ===== PIED DE PAGE ===== */
+
+.footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  background: #333;
+}
+.footer h2 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin: 27px 0;
+}
+.footer ul {
+  list-style: none;
+  padding: 0;
+  columns: 2;
+  margin-bottom: 66px;
+}
+.footer a {
+  color: #fff;
+  text-decoration: none;
+  line-height: 1.7;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.signature {
+  color: var(--blanc);
+  line-height: 1.7;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+#sig {
+  margin-top: 70px;
+  justify-self: end;
+  margin-right: 100px;
+}
+
+#logo-footer {
+  margin-left: 100px;
+}
 
 /* ===== RESPONSIVE ===== */
 
@@ -660,6 +765,47 @@ body {
 
     width: 260px;
     height: 180px;
+  }
+
+  .section-drone {
+    flex-direction: column;
+  }
+
+  .footer {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .footer ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-left: 30px;
+    margin-bottom: 0;
+  }
+
+  .footer h2 {
+    margin-bottom: 30px;
+  }
+
+  #h2 {
+    margin-left: 30px;
+  }
+
+  #logo-footer {
+    justify-self: start;
+    margin-left: 30px;
+  }
+
+  #signature {
+    margin: 0;
+    justify-self: start;
+  }
+
+  #sig {
+    margin-top: 30px;
+    margin-left: 30px;
+    margin-bottom: 30px;
+    justify-self: start;
   }
 }
 

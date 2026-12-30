@@ -106,7 +106,7 @@
           </div>
 
           <div class="recomm">
-            <!-- Ajoute ici l'image de ton module de recommandation -->
+            <h2>Recommandation</h2>
           </div>
         </div>
       </section>
@@ -217,16 +217,108 @@
         </div>
       </section>
 
+      <h2 class="titre-modules">
+        Lexique du <span class="sol">sol</span> et du
+        <span class="sol">drone</span>
+      </h2>
+
       <section class="section-lexique">
-        <h2 class="titre-modules">
-          Lexique du <span class="sol">sol</span> et du
-          <span class="sol">drone</span>
-        </h2>
+        <label for="recherche">Chercher un mot</label>
+        <input id="recherche" type="search" />
+        <dl class="lexique">
+          <div class="bloc">
+            <dt>Horizon</dt>
+            <dd>
+              Couche du sol qui se distingue<br />
+              par sa couleur, sa texture ou sa<br />
+              structure.
+            </dd>
+          </div>
+          <div class="bloc">
+            <dt>Texture</dt>
+            <dd>Proportions de sable, de limon et d'argile.</dd>
+          </div>
+          <div class="bloc">
+            <dt>Structure</dt>
+            <dd>Manière dont les particules s'assemblent en agrégats.</dd>
+          </div>
+          <div class="bloc">
+            <dt>Humus</dt>
+            <dd>
+              Matière organique transformée<br />
+              et relativement stable.
+            </dd>
+          </div>
+          <div class="bloc">
+            <dt>Densité apparente</dt>
+            <dd>Masse de sol sec par unité de volume, pores compris.</dd>
+          </div>
+          <div class="bloc">
+            <dt>Orthophoto</dt>
+            <dd>
+              Image aérienne corrigée des déformations, sur laquelle on peut
+              mesurer.
+            </dd>
+          </div>
+          <div class="bloc">
+            <dt>Recouvrement</dt>
+            <dd>Part commune entre deux photos voisines.</dd>
+          </div>
+          <div class="bloc">
+            <dt>Amendement</dt>
+            <dd>
+              Apport qui améliore les propriétés du sol, comme le compost ou la
+              chaux.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="section-drone">
+        <div class="bloc-image-drone">
+          <img src="images/drone1.png" alt="" />
+        </div>
+        <div class="bloc-image-drone">
+          <img src="images/drone2.png" alt="" />
+        </div>
+        <div class="bloc-image-drone">
+          <img src="images/drone3.png" alt="" />
+        </div>
+        <div class="bloc-image-drone">
+          <img src="images/drone4.png" alt="" />
+        </div>
+        <div class="bloc-image-drone">
+          <img src="images/drone5.png" alt="" />
+        </div>
       </section>
     </main>
 
     <footer class="footer">
-      <p>CartoDrone · Brief 3 · Décembre 2026</p>
+      <div id="logo-footer" class="logo">
+        <h2>CartoDron<span class="e-logo">e.</span></h2>
+        <p class="signature">
+          Observer le terrain, comprendre le sol et éclairer<br />
+          les décisions agricoles.
+        </p>
+      </div>
+      <div>
+        <nav aria-label="Explorer">
+          <h2 id="h2">Explorer</h2>
+          <ul>
+            <li><a href="pages/cartographie.html">Cartographie</a></li>
+            <li><a href="pages/fosse.html">Fosse pédologique</a></li>
+            <li><a href="pages/analyses.html">Analyses du sol</a></li>
+            <li><a href="pages/recommandation.html">Recommandation</a></li>
+            <li><a href="pages/a-propos.html">À propos</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div>
+        <p id="sig" class="signature">
+          CartoDrone · Brief 3 · Décembre 2026 · Junior DJONGON
+        </p>
+      </div>
     </footer>
   </body>
 </html>
